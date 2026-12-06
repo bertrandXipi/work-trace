@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Compte fictif</title></head>
+<body>
+<div class="content">
+<h1>Paramètres du compte</h1>
+<p>Cette page fictive contient un formulaire pré-rempli dont aucune valeur ne doit être capturée. Seul ce texte explicatif, suffisamment long pour être retenu comme contenu principal par l'heuristique, doit apparaître dans la capture.</p>
+<form>
+<label>Identifiant <input name="user" value="utilisateur-fictif-123"></label>
+<label>Mot de passe <input type="password" name="pw" value="MotDePasseFictif!42"></label>
+<textarea name="notes">note privée fictive</textarea>
+<select name="plan"><option selected>Plan secret</option></select>
+<input type="hidden" name="csrf" value="jeton-csrf-fictif">
+</form>
+<div hidden>Contenu caché fictif</div>
+<div aria-hidden="true">Contenu aria caché fictif</div>
+</div>
+</body>
+</html>

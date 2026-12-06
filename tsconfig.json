@@ -1,0 +1,21 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    "customConditions": ["source"]
+  },
+  "include": [
+    "shared/src",
+    "shared/test",
+    "extension/src",
+    "extension/test",
+    "host/src",
+    "host/test",
+    "worker/src",
+    "worker/test",
+    "tests/**/*.ts",
+    "vitest.config.ts"
+  ]
+}

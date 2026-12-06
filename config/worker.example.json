@@ -1,0 +1,29 @@
+{
+  "$comment": "Copier vers ~/.config/work-trace/worker.json. aiMode off par défaut : aucun appel LLM. Ne jamais écrire de clé ici (apiKeyEnv ou apiKeyFile hors vault).",
+  "version": 1,
+  "aiMode": "off",
+  "remote": {
+    "endpoint": "https://api.anthropic.com/v1/messages",
+    "model": "claude-sonnet-5",
+    "apiKeyEnv": "ANTHROPIC_API_KEY",
+    "timeoutMs": 60000,
+    "inputUsdPerMTok": 3,
+    "outputUsdPerMTok": 15
+  },
+  "local": {
+    "command": ["/opt/homebrew/bin/ollama", "run", "llama3.1"],
+    "model": "llama3.1",
+    "timeoutMs": 120000
+  },
+  "budgets": {
+    "maxInputTokensPerTask": 3000,
+    "maxOutputTokensPerTask": 800,
+    "monthlyTokenBudget": 200000,
+    "monthlyUsdBudget": 2
+  },
+  "editorial": {
+    "enabled": false,
+    "includeChats": false,
+    "denylist": []
+  }
+}

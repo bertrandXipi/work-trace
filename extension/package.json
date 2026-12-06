@@ -1,0 +1,14 @@
+{
+  "name": "@work-trace/extension",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Extension Firefox MV3 « Garder et fermer » (background.scripts), bundlée avec esbuild",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "package": "node build.mjs && mkdir -p web-ext-artifacts && cd dist && rm -f ../web-ext-artifacts/garder-et-fermer.zip && zip -qr -X ../web-ext-artifacts/garder-et-fermer.zip ."
+  },
+  "dependencies": {
+    "@work-trace/shared": "0.1.0"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "Garder et fermer",
+  "version": "1.0.0",
+  "description": "Sur commande explicite seulement : sauvegarde la sélection de l'onglet dans un dépôt Git local (hôte natif), puis ferme l'onglet après commit vérifié.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "garder-et-fermer@work-trace.local",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "action": {
+    "default_title": "Garder et fermer cet onglet",
+    "default_icon": "icons/icon.svg",
+    "default_area": "navbar"
+  },
+  "commands": {
+    "capture-close-current-tab": {
+      "suggested_key": {
+        "default": "Alt+Shift+K",
+        "mac": "MacCtrl+Shift+K"
+      },
+      "description": "Garder et fermer : créer une note dans Git puis fermer l'onglet"
+    },
+    "capture-selection-close": {
+      "suggested_key": {
+        "default": "Alt+Shift+S",
+        "mac": "MacCtrl+Shift+Q"
+      },
+      "description": "Capturer la sélection dans Git puis fermer l'onglet"
+    }
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "nativeMessaging",
+    "notifications",
+    "storage"
+  ],
+  "options_ui": {
+    "page": "ui/options.html",
+    "open_in_tab": true
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "@work-trace/host",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Hôte Native Messaging work_trace_host : validation, écriture Markdown atomique, commit Git vérifié",
+  "type": "module",
+  "main": "./dist/main.js",
+  "bin": {
+    "work-trace-host": "./bin/work-trace-host"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "install-manifest": "node build.mjs && node dist/main.js install-manifest",
+    "init-vault": "node dist/main.js init-vault"
+  },
+  "dependencies": {
+    "@work-trace/shared": "0.1.0"
+  },
+  "exports": {
+    ".": {
+      "default": "./dist/main.js"
+    },
+    "./lib": {
+      "source": "./src/lib.ts",
+      "default": "./dist/lib.js"
+    }
+  }
+}

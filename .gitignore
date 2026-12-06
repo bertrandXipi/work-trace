@@ -1,0 +1,28 @@
+# Node
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+web-ext-artifacts/
+
+# Harnais de chantier (local, jamais versionné)
+/.harness/
+/progress.json
+/sprints/
+/findings-w*.json
+/.worktrees/
+
+# Secrets / état local
+.env
+.env.*
+!.env.example
+*.log
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+.claude/
+
+# Hôte natif : chemin de node résolu à l’installation (propre au poste)
+/host/bin/node-path

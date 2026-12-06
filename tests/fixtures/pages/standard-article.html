@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Configurer un cache HTTP pour un site statique — Exemple Docs</title>
+  <meta name="description" content="Guide fictif et anonymisé servant de fixture de page web standard.">
+</head>
+<body>
+  <header class="site-header">
+    <nav aria-label="Navigation principale">
+      <a href="/">Accueil</a> <a href="/guides">Guides</a> <a href="/blog">Blog</a> <a href="/connexion">Connexion</a>
+    </nav>
+  </header>
+  <div id="cookie-banner" role="dialog">Ce site utilise des cookies. <button>Accepter</button> <button>Refuser</button></div>
+  <main>
+    <article>
+      <h1>Configurer un cache HTTP pour un site statique</h1>
+      <p class="byline">Par Équipe Exemple — 12 septembre 2026</p>
+      <p>Ce guide explique comment définir des en-têtes <code>Cache-Control</code> adaptés à un site statique servi par un serveur web générique.</p>
+      <h2>Principes</h2>
+      <ul>
+        <li>Les ressources versionnées (nom de fichier contenant un hash) peuvent être mises en cache longtemps.</li>
+        <li>Les pages HTML doivent être revalidées à chaque visite.</li>
+        <li>Les réponses privées ne doivent jamais être mises en cache par un intermédiaire.</li>
+      </ul>
+      <h2>Exemple de configuration</h2>
+      <pre><code class="language-nginx">location ~* \.(css|js|woff2)$ {
+    add_header Cache-Control "public, max-age=31536000, immutable";
+}
+location / {
+    add_header Cache-Control "no-cache";
+}</code></pre>
+      <h2>Tableau récapitulatif</h2>
+      <table>
+        <thead><tr><th>Type</th><th>Directive</th></tr></thead>
+        <tbody>
+          <tr><td>HTML</td><td>no-cache</td></tr>
+          <tr><td>CSS/JS versionnés</td><td>max-age=31536000, immutable</td></tr>
+          <tr><td>API privée</td><td>private, no-store</td></tr>
+        </tbody>
+      </table>
+      <p>Pour aller plus loin, voir la <a href="https://docs.example.org/http/caching">référence sur le cache HTTP</a>.</p>
+    </article>
+  </main>
+  <aside class="newsletter">
+    <form action="/newsletter" method="post">
+      <label>Courriel <input type="email" name="email" value="personne@example.org"></label>
+      <input type="hidden" name="csrf" value="fixture-csrf-value-not-a-secret">
+      <label>Mot de passe <input type="password" name="password" value="fixture-password"></label>
+      <button>S'abonner</button>
+    </form>
+  </aside>
+  <footer>© 2026 Exemple Docs — <a href="/mentions">Mentions légales</a></footer>
+</body>
+</html>

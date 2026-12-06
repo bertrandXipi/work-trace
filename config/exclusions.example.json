@@ -1,0 +1,21 @@
+{
+  "$comment": "Exemple de politique d'exclusion (copier hors dépôt, ex. ~/.config/work-trace/exclusions.json, puis adapter). 'domains' : domaine + sous-domaines. 'urlPatterns' : glob '*' sur l'URL complète, insensible à la casse ; viser schéma/hôte/chemin car l'hôte ne voit que l'URL nettoyée.",
+  "version": 1,
+  "domains": [
+    "bank.example",
+    "1password.com",
+    "bitwarden.com",
+    "vault.bitwarden.com",
+    "accounts.google.com",
+    "mail.google.com",
+    "impots.gouv.fr",
+    "ameli.fr",
+    "doctolib.fr"
+  ],
+  "urlPatterns": [
+    "*://*/admin/*",
+    "*://*/wp-admin/*",
+    "*://*/account/security*",
+    "https://claude.ai/project/client-confidentiel-*"
+  ]
+}

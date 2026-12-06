@@ -1,0 +1,20 @@
+#!/bin/sh
+# Wrapper Native Messaging de work_trace_host (lancé par Firefox via le manifest).
+# Firefox ne transmet pas le PATH du shell : le chemin ABSOLU de node est résolu
+# à l'installation (`install-manifest`) et lu dans ./node-path (non versionné).
+# WORK_TRACE_NODE permet de le surcharger (tests). stdout = protocole uniquement.
+set -eu
+HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
+if [ -n "${WORK_TRACE_NODE:-}" ]; then
+  NODE=$WORK_TRACE_NODE
+elif [ -r "$HERE/node-path" ]; then
+  NODE=$(head -n 1 "$HERE/node-path")
+else
+  echo "work-trace-host: node-path absent ; lancer 'npm run install-manifest -w @work-trace/host'" >&2
+  exit 78
+fi
+case "$NODE" in
+  /*) ;;
+  *) echo "work-trace-host: chemin de node non absolu" >&2; exit 78 ;;
+esac
+exec "$NODE" "$HERE/../dist/main.js" "$@"

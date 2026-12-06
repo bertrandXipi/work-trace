@@ -1,0 +1,20 @@
+{
+  "name": "@work-trace/shared",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Contrats partagés extension/hôte : protocole Native Messaging v2, erreurs, limites, exclusions, URL, IDs, prompt de clôture",
+  "type": "module",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "gen": "node scripts/gen-closing-prompt.mjs",
+    "gen:check": "node scripts/gen-closing-prompt.mjs --check",
+    "build": "node scripts/gen-closing-prompt.mjs && tsc -p tsconfig.build.json"
+  }
+}

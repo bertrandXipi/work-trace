@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Garder et fermer — réglages</title>
+  <style>
+    :root { color-scheme: light dark; font: 15px/1.5 system-ui, sans-serif; }
+    body { max-width: 52rem; margin: 2rem auto; padding: 0 1rem; }
+    fieldset { border: 1px solid #8888; border-radius: .5rem; margin: 0 0 1.25rem; padding: .75rem 1rem 1rem; }
+    legend { font-weight: 600; padding: 0 .25rem; }
+    label { display: block; margin: .5rem 0 .25rem; font-weight: 500; }
+    input, select, textarea, button { font: inherit; }
+    input[type=number] { width: 8rem; }
+    textarea { width: 100%; box-sizing: border-box; font-family: ui-monospace, monospace; font-size: 13px; }
+    button { padding: .4rem .9rem; border-radius: .4rem; border: 1px solid #666; cursor: pointer; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #1f6feb; outline-offset: 2px; }
+    .hint { color: #555; font-size: 13px; margin: .25rem 0; }
+    @media (prefers-color-scheme: dark) { .hint { color: #bbb; } }
+    #status[data-kind=error] { color: #b00020; }
+    #status[data-kind=ok] { color: #1b6e2f; }
+    @media (prefers-color-scheme: dark) { #status[data-kind=error] { color: #ff8a80; } #status[data-kind=ok] { color: #7bd88f; } }
+    dl { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; }
+    dt { font-weight: 500; }
+    dd { margin: 0; word-break: break-all; }
+    table { border-collapse: collapse; }
+    td, th { padding: .25rem .75rem .25rem 0; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>Garder et fermer</h1>
+  <p class="hint">Rien n'est capturé sans raccourci ou bouton. Cmd/Ctrl+W et la croix ne sauvegardent jamais rien.</p>
+
+  <form id="settings" novalidate>
+    <fieldset>
+      <legend>Hôte local et dépôt</legend>
+      <p class="hint">Le dépôt (vault) se configure côté hôte : <code>~/.config/work-trace/host.json</code>. L'extension ne choisit aucun chemin d'écriture.</p>
+      <button type="button" id="diagnose">Diagnostiquer l'hôte</button>
+      <div id="diagnosis" aria-live="polite"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Dernières opérations</legend>
+      <p class="hint">Résultat des derniers appuis (domaine et code seulement). Si rien ne semble se passer, la cause est ici — les notifications Firefox sont peut-être bloquées par macOS.</p>
+      <table>
+        <thead><tr><th scope="col">Heure</th><th scope="col">Commande</th><th scope="col">Site</th><th scope="col">Résultat</th></tr></thead>
+        <tbody id="outcomes"></tbody>
+      </table>
+      <button type="button" id="refreshOutcomes">Actualiser</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>Adaptateurs de chat IA</legend>
+      <p class="hint">Un adaptateur « non validé » n'a pas été testé sur l'interface réelle. Ne l'activer qu'après la checklist de <code>docs/adapter-claude-ai.md</code>.</p>
+      <table>
+        <thead><tr><th scope="col">Adaptateur</th><th scope="col">Statut</th><th scope="col">Activation</th></tr></thead>
+        <tbody id="adapters"></tbody>
+      </table>
+      <p id="metrics" class="hint" aria-live="polite"></p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Mode chat</legend>
+      <label for="chatTimeout">Attente maximale de la réponse (secondes)</label>
+      <input type="number" id="chatTimeout" min="30" max="900" step="1" required>
+      <label for="chatStability">Délai de stabilité après la fin de génération (ms)</label>
+      <input type="number" id="chatStability" min="500" max="10000" step="100" required>
+      <label for="closingPrompt">Prompt de clôture (à coller soi-même sur un chat non pris en charge)</label>
+      <textarea id="closingPrompt" rows="8" readonly></textarea>
+      <button type="button" id="copyPrompt">Copier le prompt</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>Pages web</legend>
+      <label for="partialPolicy">Page trop longue (capture partielle)</label>
+      <select id="partialPolicy">
+        <option value="confirm">Demander confirmation</option>
+        <option value="refuse">Toujours refuser (onglet conservé)</option>
+      </select>
+    </fieldset>
+
+    <fieldset>
+      <legend>Exclusions (domaines et motifs d'URL)</legend>
+      <p class="hint">Aucune capture ni aucun prompt sur ces sites. Format : <code>{"version":1,"domains":[…],"urlPatterns":[…]}</code>. L'hôte applique aussi sa propre politique.</p>
+      <label for="exclusions">Politique</label>
+      <textarea id="exclusions" rows="10" spellcheck="false"></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>Hôte natif</legend>
+      <label for="nativeAttempts">Tentatives (mêmes identifiants)</label>
+      <input type="number" id="nativeAttempts" min="1" max="5" step="1" required>
+      <label for="nativeTimeout">Délai par tentative (secondes)</label>
+      <input type="number" id="nativeTimeout" min="1" max="120" step="1" required>
+    </fieldset>
+
+    <fieldset>
+      <legend>IA facultative (worker)</legend>
+      <p class="hint">Désactivée par défaut. Mode, budgets et clés se configurent hors extension (<code>~/.config/work-trace/worker.json</code>, voir <code>docs/worker.md</code>). État affiché par le diagnostic.</p>
+      <div id="worker" aria-live="polite"></div>
+    </fieldset>
+
+    <button type="submit">Enregistrer</button>
+    <p id="status" role="status" aria-live="polite"></p>
+  </form>
+  <script src="options.js"></script>
+</body>
+</html>

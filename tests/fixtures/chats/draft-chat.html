@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Brouillon non envoyé — Chat Exemple</title></head>
+<body>
+<!-- Fixture ANONYMISÉE et SIMULÉE : structure générique, ce n'est PAS le DOM réel d'un service IA. -->
+<div id="app" data-fixture="draft-chat">
+  <nav class="sidebar"><a href="/c/fixture-other">Autre conversation</a></nav>
+  <main class="thread" data-thread-id="fixture-draft">
+    <h1 class="thread-title">Brouillon non envoyé</h1>
+    <div class="messages" data-testid="messages">
+      <div class="message" data-role="user" data-message-id="m001">
+        <div class="message-content"><p>Résume les étapes de déploiement.</p></div>
+      </div>
+      <div class="message" data-role="assistant" data-message-id="m002">
+        <div class="message-content"><p>1. Construire. 2. Tester. 3. Déployer derrière un drapeau.</p></div>
+      </div>
+    </div>
+  </main>
+  <form class="composer">
+    <div class="composer-input" contenteditable="true" role="textbox" aria-label="Message">Et pour le rollback, il faudrait aussi</div>
+    <button type="submit" class="send-button" aria-label="Envoyer">Envoyer</button>
+  </form>
+</div>
+</body>
+</html>

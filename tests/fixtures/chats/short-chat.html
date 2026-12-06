@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Renommer des fichiers par lot — Chat Exemple</title></head>
+<body>
+<!-- Fixture ANONYMISÉE et SIMULÉE : structure générique, ce n'est PAS le DOM réel d'un service IA. -->
+<div id="app" data-fixture="short-chat">
+  <nav class="sidebar"><a href="/c/fixture-other">Autre conversation</a></nav>
+  <main class="thread" data-thread-id="fixture-short">
+    <h1 class="thread-title">Renommer des fichiers par lot</h1>
+    <div class="messages" data-testid="messages">
+      <div class="message" data-role="user" data-message-id="m001">
+        <div class="message-content"><p>Comment renommer tous les fichiers <code>.jpeg</code> d’un dossier en <code>.jpg</code> ?</p></div>
+      </div>
+      <div class="message" data-role="assistant" data-message-id="m002">
+        <div class="message-content"><p>Avec zsh : <code>for f in *.jpeg; do mv -- "$f" "${f%.jpeg}.jpg"; done</code>. Teste d’abord avec <code>echo mv</code>.</p></div>
+      </div>
+      <div class="message" data-role="user" data-message-id="m003">
+        <div class="message-content"><p>Testé avec echo, puis exécuté : 14 fichiers renommés.</p></div>
+      </div>
+      <div class="message" data-role="assistant" data-message-id="m004">
+        <div class="message-content"><p>Parfait. Pense à vérifier qu’aucun doublon <code>.jpg</code> n’existait avant.</p></div>
+      </div>
+    </div>
+  </main>
+  <form class="composer">
+    <div class="composer-input" contenteditable="true" role="textbox" aria-label="Message"></div>
+    <button type="submit" class="send-button" aria-label="Envoyer">Envoyer</button>
+  </form>
+</div>
+</body>
+</html>

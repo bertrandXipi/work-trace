@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Tutoriel fictif : scripts npm</title></head>
+<body>
+<nav><a href="/">Accueil</a></nav>
+<article>
+<h1>Scripts npm</h1>
+<p>Ce tutoriel fictif montre comment lancer les tests d'un projet de démonstration sans dépendance externe.</p>
+<pre><code class="language-sh">npm ci
+npm test -- --run</code></pre>
+<p>Le fichier <code>package.json</code> contient un script <strong>test</strong> ; voir <a href="/docs/scripts?utm_source=blog">la documentation</a> et <a href="javascript:alert(1)">ce lien piégé</a>.</p>
+<pre><code class="language-js">const x = "&lt;script&gt;alert(1)&lt;/script&gt;";
+console.log(x);</code></pre>
+<table><tr><th>Commande</th><th>Rôle</th></tr><tr><td>npm ci</td><td>installe</td></tr><tr><td>npm test</td><td>teste</td></tr></table>
+<p><img src="/diagram.png" alt="Schéma du pipeline"> <img src="data:image/png;base64,AAAA" alt=""></p>
+</article>
+<aside>Articles similaires</aside>
+</body>
+</html>

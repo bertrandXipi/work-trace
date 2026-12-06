@@ -1,0 +1,37 @@
+{
+  "name": "work-trace",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Garder et fermer — extension Firefox + hôte Native Messaging vers un dépôt Git local",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "workspaces": [
+    "shared",
+    "extension",
+    "host",
+    "worker"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "eslint . --max-warnings=0 && node scripts/check-pinned-deps.mjs && npm run gen:check -w @work-trace/shared",
+    "package:extension": "npm run package -w @work-trace/extension",
+    "audit:extension": "npm run build -w @work-trace/extension && node scripts/audit-extension.mjs --dir extension/dist",
+    "test:firefox": "npm run build -w @work-trace/extension && node scripts/e2e-firefox.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.19.0",
+    "esbuild": "0.28.2",
+    "eslint": "10.11.0",
+    "happy-dom": "20.14.5",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.70.1",
+    "vite": "8.3.1",
+    "vitest": "5.0.2"
+  }
+}

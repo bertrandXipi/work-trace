@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Script de sauvegarde — Chat Exemple</title></head>
+<body>
+<!-- Fixture ANONYMISÉE et SIMULÉE : structure générique, ce n'est PAS le DOM réel d'un service IA. -->
+<div id="app" data-fixture="code-chat">
+  <nav class="sidebar"><a href="/c/fixture-other">Autre conversation</a></nav>
+  <main class="thread" data-thread-id="fixture-code">
+    <h1 class="thread-title">Script de sauvegarde</h1>
+    <div class="messages" data-testid="messages">
+      <div class="message" data-role="user" data-message-id="m001">
+        <div class="message-content"><p>Écris-moi une fonction Python qui calcule le SHA-256 d’un fichier par blocs.</p></div>
+      </div>
+      <div class="message" data-role="assistant" data-message-id="m002">
+        <div class="message-content"><p>Voici une version en streaming :</p>
+<pre><code class="language-python">import hashlib
+
+def sha256_file(path: str, chunk: int = 65536) -&gt; str:
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for block in iter(lambda: fh.read(chunk), b""):
+            h.update(block)
+    return h.hexdigest()
+</code></pre>
+<p>Et en shell : <code>shasum -a 256 fichier.bin</code>.</p></div>
+      </div>
+      <div class="message" data-role="user" data-message-id="m003">
+        <div class="message-content"><p>OK, testé sur un fichier de 2 Go, même résultat que shasum.</p></div>
+      </div>
+    </div>
+  </main>
+  <form class="composer">
+    <div class="composer-input" contenteditable="true" role="textbox" aria-label="Message"></div>
+    <button type="submit" class="send-button" aria-label="Envoyer">Envoyer</button>
+  </form>
+</div>
+</body>
+</html>

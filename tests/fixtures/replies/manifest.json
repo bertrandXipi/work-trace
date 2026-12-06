@@ -1,0 +1,18 @@
+{
+  "$comment": "Résultat attendu de validateClosingSummary pour chaque réponse de clôture simulée. reasons = sous-ensemble obligatoire des raisons bloquantes.",
+  "valid-basic.md": { "valid": true, "markerMode": "exact" },
+  "valid-code-block.md": { "valid": true, "markerMode": "exact" },
+  "valid-decorated-marker.md": { "valid": true, "markerMode": "decorated", "warnings": ["MARKER_DECORATED"] },
+  "valid-fenced.md": { "valid": true, "markerMode": "exact", "warnings": ["FENCE_UNWRAPPED"] },
+  "valid-crlf.md": { "valid": true, "markerMode": "exact" },
+  "valid-partial-sections.md": { "valid": true, "markerMode": "exact", "warnings": ["SECTIONS_INCOMPLETE"] },
+  "invalid-no-marker.md": { "valid": false, "reasons": ["MARKER_MISSING"] },
+  "invalid-marker-not-first.md": { "valid": false, "reasons": ["MARKER_NOT_FIRST"] },
+  "invalid-refusal-fr.md": { "valid": false, "reasons": ["REFUSAL", "NO_TITLE", "MISSING_SECTIONS"] },
+  "invalid-refusal-en.md": { "valid": false, "reasons": ["REFUSAL"] },
+  "invalid-truncated.md": { "valid": false, "reasons": ["TRUNCATED"] },
+  "invalid-empty.md": { "valid": false, "reasons": ["EMPTY"] },
+  "invalid-prompt-echo.md": { "valid": false, "reasons": ["PROMPT_ECHO", "MARKER_NOT_FIRST"] },
+  "invalid-missing-sections.md": { "valid": false, "reasons": ["MISSING_SECTIONS"] },
+  "invalid-too-short.md": { "valid": false, "reasons": ["TOO_SHORT"] }
+}

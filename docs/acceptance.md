@@ -1,0 +1,30 @@
+# Critères d'acceptation AC-01 à AC-18 (T126)
+
+État au 2026-09-26, branche `feat/v1`. Preuves automatisées : `npm test` (tous verts) ; les chemins renvoient aux fichiers et intitulés de tests. « Réel » = vérification sur Firefox et sur le vrai service, à faire par Bertrand (`docs/human-validation.md`).
+
+| AC | Résultat obligatoire | Preuve automatisée | Réel |
+|---|---|---|---|
+| AC-01 | 10 fermetures normales : zéro capture, prompt, appel IA, commit, question | `extension/test/capture-and-close.test.ts` « T061 — 10 fermetures par croix/Ctrl+W » ; « un seul listener … aucun listener d'onglet » ; `extension/test/build.test.ts` « aucun listener tabs.onRemoved… » ; `npm run audit:extension` | À observer (étape 2 de human-validation) |
+| AC-02 | Chat compatible prêt : un prompt, bon fil, une fois | `extension/test/chat-flow.test.ts` « un seul prompt, attente dans l'onglet… » ; `chat-controller.test.ts` « fil court : un seul clic… » | **Bloqué humain** (T018/T083) |
+| AC-03 | Rien avant la fin de la réponse, rattachée au prompt | `chat-controller.test.ts` « pas de capture avant la fin de génération (AC-03) », « fil long … la réponse capturée est la nouvelle » | Bloqué humain |
+| AC-04 | Seule la note + métadonnées committées ; onglet ciblé fermé après accusé | `chat-flow.test.ts` (même test qu'AC-02 : requête `summary_only`, rien du fil, `removedByExtension = [21]`) ; `tests/chat-to-host.test.ts` | Bloqué humain |
+| AC-05 | Brouillon, génération en cours, chat inconnu : aucun envoi, aucune fermeture, alternative | `chat-controller.test.ts` « brouillon présent → DRAFT_PRESENT, champ strictement inchangé », « génération en cours » ; `chat-flow.test.ts` « brouillon → DRAFT_PRESENT » ; `capture-and-close.test.ts` « routage des chats IA connus (T087) » | Bloqué humain (brouillon/génération réels) |
+| AC-06 | Timeout après prompt : onglet ouvert, pas de 2e prompt, sauvegarde de la réponse existante | `chat-flow.test.ts` « timeout de génération → … REPRISE (lecture seule) », « Git en échec après le prompt » ; `tests/crash-recovery.test.ts` « background arrêté » | Bloqué humain |
+| AC-07 | Réponse absente/vide/ancienne/hors format : pas de `saved`, pas de fermeture | `chat-controller.test.ts` « ancien résumé ressemblant », « bouton stop pressé tôt », « refus du modèle », « réponse sans marqueur » ; `chat-flow.test.ts` « réponse hors format » ; `shared/test/summary-validate.test.ts` | Bloqué humain |
+| AC-08 | Page standard : capture de la seule page, commit vérifié, bon tabId fermé | `capture-and-close.test.ts` « page ordinaire : extraction ponctuelle… » ; `tests/page-to-host.test.ts` ; `extension/test/page-extractor.test.ts` | À observer (étape 3) |
+| AC-09 | Hôte absent, disque plein, Git échoué, accusé perdu : onglet ouvert, retry idempotent, aucun commit étranger | `capture-and-close.test.ts` « hôte absent », « timeout puis succès au retry : mêmes requestId/captureId », « not_committed » ; `host/test/save.test.ts` (disque plein, commit échoué, idempotence) ; `host/test/e2e.test.ts` « retry … already_saved » ; `tests/crash-recovery.test.ts` | À observer (étape 5) |
+| AC-10 | Double raccourci sur chat : ni double prompt ni double note | `chat-flow.test.ts` « double appui pendant la génération », « deux appuis simultanés » ; `chat-controller.test.ts` « double appui », « réinjection » | Bloqué humain |
+| AC-11 | Changement d'onglet pendant l'attente : aucun autre onglet lu/fermé/modifié | `capture-and-close.test.ts` « T062 — changement d'onglet actif pendant la sauvegarde » ; `chat-flow.test.ts` nominal (`fake.activate(other)`) ; `tests/crash-recovery.test.ts` (onglet voisin intact) | À observer |
+| AC-12 | Sélection volontaire sur site non compatible : seule la sélection + provenance, sans IA | `capture-and-close.test.ts` « mode sélection — chemin nominal », « le mode sélection reste disponible sur un chat connu » ; `extension/test/selection-extractor.test.ts` | À observer (étape 4) |
+| AC-13 | Changements utilisateur déjà indexés jamais embarqués | `host/test/save.test.ts` « T050 — index utilisateur prérempli » ; `host/test/e2e.test.ts` (diff-tree = seul fichier) | — (entièrement couvert) |
+| AC-14 | Page ou fil exclu : pas de capture/commit, pas de prompt | `chat-flow.test.ts` « chat exclu → EXCLUDED avant toute injection » ; `capture-and-close.test.ts` « domaine exclu … zéro injection », « politique utilisateur » ; `host/test/save.test.ts` (T027 côté hôte) ; `tests/security.test.ts` « la politique d'exclusion de l'hôte… » ; `worker/test/worker.test.ts` « domaine exclu → aucun appel distant » | À observer |
+| AC-15 | Notes lisibles et liées dans Obsidian et un éditeur texte, sans l'extension | `tests/security.test.ts` « notes lisibles sans extension ni hôte (T116) » (YAML plat valide, Markdown brut, aucun HTML actif) ; liens `[[…]]` des notes dérivées/idées (`worker/test/worker.test.ts`) | **Bloqué humain** : ouvrir le vault dans Obsidian (T116) |
+| AC-16 | Idée de post reliée à la source, privée, non publiée | `worker/test/worker.test.ts` « 0 à 2 idées, liées à la source, privées… drafts/approved/published intacts », « note sans intérêt → zéro idée » | — |
+| AC-17 | Budget LLM désactivé/atteint : pages capturables, aucun appel | `worker/test/worker.test.ts` « IA désactivée (AC-17) », « plafond mensuel atteint », « plafond en dollars », « clé absente » | — |
+| AC-18 | Site IA qui change son interface : pas d'envoi, pas de fermeture | `chat-controller.test.ts` « DOM changé (champ non reconnu) → ADAPTER_BROKEN » ; `chat-flow.test.ts` « DOM changé → ADAPTER_BROKEN, onglet ouvert » | Partiel : la détection dépend de sélecteurs à valider (T017) |
+
+## Synthèse
+
+- Couverts automatiquement de bout en bout (hôte réel, dépôts Git temporaires) : AC-09, AC-13, AC-16, AC-17 ; et AC-08/AC-12/AC-14 hors navigateur réel.
+- Couverts sur faux navigateur + DOM simulé : AC-01…AC-07, AC-10, AC-11, AC-18.
+- Ne peuvent être prononcés qu'après validation humaine : AC-02…AC-07, AC-10 et AC-18 sur le **vrai** claude.ai (adaptateur `validated: false`), AC-15 dans Obsidian, et l'observation d'AC-01/AC-08/AC-11/AC-12 dans le vrai Firefox.

@@ -1,0 +1,10 @@
+{
+  "$comment": "Exemple de configuration locale de l'hôte (copier hors dépôt, ex. ~/.config/work-trace/config.json). Aucun remote ni push : volontairement absent en V1. aiMode 'off' = aucun appel LLM additionnel du produit.",
+  "version": 1,
+  "vaultPath": "~/work-memory",
+  "exclusionsPath": "~/.config/work-trace/exclusions.json",
+  "chatReplyTimeoutMs": 180000,
+  "replyStabilityMs": 1500,
+  "partialPagePolicy": "confirm",
+  "aiMode": "off"
+}

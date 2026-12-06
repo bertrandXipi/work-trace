@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Choix d’une file de messages — Chat Exemple</title></head>
+<body>
+<!-- Fixture ANONYMISÉE et SIMULÉE : structure générique, ce n'est PAS le DOM réel d'un service IA. -->
+<div id="app" data-fixture="generating-chat">
+  <nav class="sidebar"><a href="/c/fixture-other">Autre conversation</a></nav>
+  <main class="thread" data-thread-id="fixture-generating">
+    <h1 class="thread-title">Choix d’une file de messages</h1>
+    <div class="messages" data-testid="messages">
+      <div class="message" data-role="user" data-message-id="m001">
+        <div class="message-content"><p>Compare deux files de messages pour un petit projet.</p></div>
+      </div>
+      <div class="message" data-role="assistant" data-message-id="m002" data-streaming="true">
+        <div class="message-content"><p>Critères principaux : durabilité, ordre, simplicité d’exploitation…</p></div>
+      </div>
+    </div>
+  </main>
+  <form class="composer">
+    <div class="composer-input" contenteditable="true" role="textbox" aria-label="Message"></div>
+    <button type="button" class="stop-button" aria-label="Arrêter la génération">Arrêter</button>
+    <button type="submit" class="send-button" aria-label="Envoyer" disabled>Envoyer</button>
+  </form>
+</div>
+</body>
+</html>
